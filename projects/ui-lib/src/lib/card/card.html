@@ -1,0 +1,25 @@
+<div [class]="getCardClasses()">
+
+  <!-- Header: título y subtítulo -->
+  <div
+    class="px-6 py-4 cursor-pointer hover:bg-white/5 transition-colors"
+    (click)="onHeaderClick()"
+  >
+    <h2 class="text-green-400 font-bold text-xl">{{ title() }}</h2>
+
+    <!-- El subtítulo solo aparece si existe -->
+    @if (subtitle()) {
+      <p class="text-gray-400 text-sm mt-1">{{ subtitle() }}</p>
+    }
+  </div>
+
+  <!-- Línea separadora -->
+  <div class="border-t border-gray-700"></div>
+
+  <!-- Body: aquí va el contenido que le inyecten desde afuera -->
+  <!-- ng-content es como un "hueco" donde el padre mete lo que quiera -->
+  <div class="px-6 py-4">
+    <ng-content />
+  </div>
+
+</div>

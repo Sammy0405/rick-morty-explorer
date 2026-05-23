@@ -1,0 +1,85 @@
+<div class="min-h-screen text-white" style="background: linear-gradient(135deg, #0a0a0a 0%, #0d1f0d 50%, #0a0a1a 100%)">
+
+  <!-- Header -->
+  <header style="background: linear-gradient(90deg, #003300, #001a1a)" class="border-b-2 border-green-400 px-6 py-4 shadow-lg shadow-green-900/30">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-black text-green-400 tracking-wide">
+          🛸 Rick & Morty Explorer
+        </h1>
+        <p class="text-green-600 text-sm mt-1">Explora el multiverso — C-137 y más allá</p>
+      </div>
+      <div class="text-4xl animate-bounce">🧪</div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="p-6 max-w-6xl mx-auto">
+
+    <!-- Selectores -->
+    <div class="flex gap-4 mb-6 flex-wrap items-end">
+      <div class="w-52">
+        <ui-select
+          label="Recurso"
+          [options]="resourceOptions"
+          [value]="service.activeResource()"
+          (selectionChange)="onResourceChange($event)"
+        />
+      </div>
+      <div class="w-52">
+        <ui-select
+          label="Estado"
+          placeholder="Todos"
+          [options]="statusOptions"
+          [value]="service.activeStatus()"
+          (selectionChange)="onStatusChange($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <ui-table
+      [columns]="columns"
+      [rows]="service.rows()"
+      [loading]="service.loading()"
+      [errorMessage]="service.error()"
+      emptyMessage="No se encontraron resultados en este universo 🌀"
+      (actionTriggered)="onAction($event)"
+    />
+
+  </main>
+
+  <!-- Modal -->
+  @if (modalOpen && selectedRow) {
+    <div
+      class="fixed inset-0 flex items-center justify-center z-50 p-4"
+      style="background: rgba(0,0,0,0.85)"
+      (click)="closeModal()"
+    >
+      <div (click)="$event.stopPropagation()" class="w-full max-w-md">
+        <ui-card [title]="getTitle()" elevation="raised">
+
+          <div class="flex flex-col gap-2 text-sm">
+            @for (entry of getEntries(); track entry.key) {
+              <div class="flex justify-between border-b border-gray-700 pb-2 pt-1">
+                <span class="text-green-400 font-bold capitalize">{{ entry.key }}</span>
+                <span class="text-gray-300 text-right max-w-xs truncate">{{ entry.value }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="mt-5">
+            <ui-button
+              label="✖ Cerrar"
+              variant="secondary"
+              size="sm"
+              (clicked)="closeModal()"
+            />
+          </div>
+
+        </ui-card>
+      </div>
+    </div>
+  }
+
+</div>

@@ -1,0 +1,79 @@
+<div class="w-full overflow-x-auto rounded-xl border border-gray-700">
+
+  <table class="w-full text-sm text-left text-gray-300">
+
+    <!-- Encabezados de la tabla -->
+    <thead class="bg-gray-800 text-green-400 uppercase text-xs">
+      <tr>
+        @for (col of columns(); track col.key) {
+          <th class="px-4 py-3">{{ col.header }}</th>
+        }
+        <th class="px-4 py-3">Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- Estado: cargando -->
+      @if (loading()) {
+        @for (i of [1,2,3,4,5]; track i) {
+          <tr class="border-t border-gray-700">
+            @for (col of columns(); track col.key) {
+              <td class="px-4 py-3">
+                <div class="h-4 bg-gray-700 rounded animate-pulse"></div>
+              </td>
+            }
+            <td class="px-4 py-3">
+              <div class="h-4 bg-gray-700 rounded animate-pulse"></div>
+            </td>
+          </tr>
+        }
+      }
+
+      <!-- Estado: error -->
+      @if (!loading() && errorMessage()) {
+        <tr>
+          <td [colSpan]="columns().length + 1" class="px-4 py-8 text-center text-red-400">
+            ⚠️ {{ errorMessage() }}
+          </td>
+        </tr>
+      }
+
+      <!-- Estado: vacío -->
+      @if (!loading() && !errorMessage() && rows().length === 0) {
+        <tr>
+          <td [colSpan]="columns().length + 1" class="px-4 py-8 text-center text-gray-500">
+            {{ emptyMessage() }}
+          </td>
+        </tr>
+      }
+
+      <!-- Estado: datos normales -->
+      @if (!loading() && !errorMessage() && rows().length > 0) {
+        @for (row of rows(); track $index) {
+          <tr class="border-t border-gray-700 hover:bg-white/5 transition-colors">
+            @for (col of columns(); track col.key) {
+              <td class="px-4 py-3">{{ getCellValue(row, col.key) }}</td>
+            }
+            <td class="px-4 py-3 flex gap-2">
+              <button
+                class="text-green-400 hover:text-green-300 text-xs border border-green-400 rounded px-2 py-1"
+                (click)="onAction('view', row)"
+              >
+                Ver
+              </button>
+              <button
+                class="text-red-400 hover:text-red-300 text-xs border border-red-400 rounded px-2 py-1"
+                (click)="onAction('delete', row)"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        }
+      }
+
+    </tbody>
+  </table>
+
+</div>
